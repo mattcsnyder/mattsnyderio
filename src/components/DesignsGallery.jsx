@@ -101,10 +101,10 @@ const DesignsGallery = ({ showNavButtons = true, compact = false }) => {
     <div className="relative isolate w-full overflow-hidden">
       <EnergyLinesBackground variant="designs" />
       <section
-      className={`relative z-10 mx-auto w-full pb-20 pt-8 ${
+      className={`relative z-10 mx-auto w-full pb-10 pt-8 sm:pb-20 ${
         compact
-          ? "max-w-none px-5 sm:px-6 lg:px-6"
-          : "max-w-7xl px-5 sm:px-8 lg:px-12"
+          ? "max-w-none px-4 sm:px-6 lg:px-6"
+          : "max-w-7xl px-4 sm:px-8 lg:px-12"
       }`}
     >
       <motion.header
@@ -125,7 +125,7 @@ const DesignsGallery = ({ showNavButtons = true, compact = false }) => {
         </p>
       </motion.header>
 
-      <div className="mt-12 overflow-hidden rounded-[30px] border border-white/10 bg-[#090e1d]/90 shadow-[0_28px_90px_rgba(0,0,0,0.35)]">
+      <div className="mt-7 overflow-hidden sm:mt-12 rounded-[30px] border border-white/10 bg-[#090e1d]/90 shadow-[0_28px_90px_rgba(0,0,0,0.35)]">
         <div className="grid lg:grid-cols-[minmax(280px,0.72fr)_minmax(0,1.55fr)]">
           <div className="relative flex h-[540px] flex-col overflow-hidden border-b border-white/10 p-6 sm:p-8 lg:h-[720px] lg:border-b-0 lg:border-r">
             <div
@@ -151,7 +151,7 @@ const DesignsGallery = ({ showNavButtons = true, compact = false }) => {
               </span>
             </div>
 
-            <div className="relative flex flex-1 items-center py-10" aria-live="polite">
+            <div className="relative flex flex-1 items-center py-6 sm:py-10" aria-live="polite">
               <AnimatePresence mode="wait" custom={direction}>
                 <motion.div
                   key={activeIndex}
@@ -241,7 +241,7 @@ const DesignsGallery = ({ showNavButtons = true, compact = false }) => {
             )}
           </div>
 
-          <div className="relative flex min-h-[520px] items-start justify-center overflow-hidden bg-[#050816] p-3 sm:min-h-[640px] sm:p-5 lg:min-h-[720px]">
+          <div className="relative flex min-h-[clamp(280px,90vw,430px)] items-start justify-center overflow-hidden bg-[#050816] p-3 sm:min-h-[640px] sm:p-5 lg:min-h-[720px]">
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(139,92,246,0.12),transparent_42%)]" />
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
@@ -252,7 +252,7 @@ const DesignsGallery = ({ showNavButtons = true, compact = false }) => {
                 animate="center"
                 exit="exit"
                 transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-                className={`relative grid h-[520px] w-full gap-3 overflow-hidden sm:h-[640px] lg:h-[720px] ${
+                className={`relative grid h-[clamp(280px,90vw,430px)] w-full gap-3 overflow-hidden sm:h-[640px] lg:h-[720px] ${
                   activeDesign.secondaryImage ? "grid-rows-2" : "grid-rows-1"
                 }`}
               >

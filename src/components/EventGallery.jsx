@@ -55,7 +55,7 @@ const EventGallery = () => {
   return (
     <div className="relative isolate w-full overflow-hidden">
       <EnergyLinesBackground variant="events" />
-      <section className="relative z-10 mx-auto max-w-7xl px-5 pb-20 pt-16 sm:px-8 lg:px-12">
+      <section className="relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-8 sm:pb-20 sm:pt-16 lg:px-12">
       <motion.header
         ref={eventGalleryRef}
         initial={{ opacity: 0, y: 18 }}
@@ -74,9 +74,9 @@ const EventGallery = () => {
         </p>
       </motion.header>
 
-      <div className="mt-12 overflow-hidden border-y border-white/15 bg-[#070b14]">
+      <div className="mt-7 overflow-hidden sm:mt-12 border-y border-white/15 bg-[#070b14]">
         <div className="grid lg:grid-cols-[minmax(0,1.45fr)_minmax(320px,0.8fr)]">
-          <div className="relative min-h-[420px] overflow-hidden border-b border-white/10 lg:min-h-[620px] lg:border-b-0 lg:border-r">
+          <div className="relative min-h-[clamp(240px,78vw,380px)] sm:min-h-[420px] overflow-hidden border-b border-white/10 lg:min-h-[620px] lg:border-b-0 lg:border-r">
             <AnimatePresence mode="wait" custom={direction}>
               <motion.figure
                 key={activeEvent.image}
@@ -103,7 +103,7 @@ const EventGallery = () => {
             </AnimatePresence>
           </div>
 
-          <div className="flex min-h-[500px] flex-col justify-between p-6 sm:p-8 lg:min-h-[620px] lg:p-10">
+          <div className="flex flex-col justify-between gap-6 p-4 sm:min-h-[500px] sm:gap-0 sm:p-8 lg:min-h-[620px] lg:p-10">
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={`${activeEvent.title}-details`}

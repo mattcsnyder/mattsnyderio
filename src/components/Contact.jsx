@@ -36,8 +36,8 @@ const Contact = () => {
           },
         }}
       >
-        <div className="relative left-1/2 w-screen -translate-x-1/2 border-y border-white/15 bg-white/[0.012] py-10 sm:py-14">
-          <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-0 lg:px-12">
+        <div className="relative left-1/2 w-screen -translate-x-1/2 border-y border-white/15 bg-white/[0.012] py-8 sm:py-14">
+          <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:gap-10 sm:px-8 lg:grid-cols-2 lg:gap-0 lg:px-12">
             <div className="lg:pr-14">
               <JiggleSpinComponent shadowColor="rgba(255, 215, 0, 0.8)" eggColor="yellow">
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-400">
@@ -56,7 +56,7 @@ const Contact = () => {
               </p>
             </div>
 
-            <div className="border-t border-white/15 pt-8 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
+            <div className="border-t border-white/15 pt-5 sm:pt-8 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">
                 Contact
               </p>
@@ -73,7 +73,7 @@ const Contact = () => {
               >
                 <span>
                   <span className="block text-sm text-slate-500">{copied ? "Email copied!" : "Click to copy email"}</span>
-                  <span className="mt-1 block text-lg font-medium sm:text-xl">{email}</span>
+                  <span className="mt-1 block break-all text-base font-medium sm:break-normal sm:text-xl">{email}</span>
                 </span>
                 {copied ? <FaCheck aria-hidden="true" className="ml-4 shrink-0 text-lg text-emerald-400" /> : <FaEnvelope aria-hidden="true" className="ml-4 shrink-0 text-lg" />}
               </button>

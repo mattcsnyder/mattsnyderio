@@ -9,6 +9,8 @@ import {
   flatiron1, flatiron2, flatiron3, fun4,
 } from "../assets";
 
+import versantLogo from "../assets/versant-logo.png";
+
 export const navLinks = [
   {
     id: "hero",
@@ -183,15 +185,53 @@ const IconShadows = {
   FaBrain: 'group-hover:drop-shadow-[0_0_20px_rgba(255,105,180,0.9)]', // Pink
 };
 
+const versantHighlights = [
+  {
+    name: "SiDatabricks",
+    label: "Databricks & Platform Provisioning",
+    description: "Provision company-wide Databricks workspaces, Microsoft Entra access, and internal product platforms. Coordinate FTC and cybersecurity sign-offs for platform and application rollouts.",
+  },
+  {
+    name: "FaShieldAlt",
+    label: "Security & Compliance",
+    description: "Configure Databricks audit logging, security integrations, and compliance settings. Carry out data deletions in response to data subject requests (DSRs).",
+  },
+  {
+    name: "FaKey",
+    label: "AWS & Microsoft Entra Access",
+    description: "Manage AWS accounts, group ownership, and access grants. Enable internal applications and provision Microsoft Entra access for Tableau, Power BI, and Omni Analytics.",
+  },
+  {
+    name: "SiJira",
+    label: "Jira & SVP-Level Initiatives",
+    description: "Coordinate with external data solution architects and execute workstreams tracked in Jira for SVP-level initiatives, including multimedia data pipeline migrations aimed at reducing platform costs and expanding revenue streams.",
+  },
+  {
+    name: "FaAws",
+    label: "Cross-Cloud AdTech Pipelines",
+    description: "Build and automate high-volume AdTech data pipelines from GCP to AWS using AWS Lambda and DataSync, covering transfer, validation, transformation, and monitoring.",
+  },
+];
+
 const experiences = [
+  {
+    title: "Platform Engineer, Contract (Tandym)",
+    company_name: "Versant",
+    date: "Jun 2026 - Present",
+    companyLogo: versantLogo,
+    fullBleedLogo: true,
+    highlightsTitle: "Platform Engineering & Governance",
+    details: versantHighlights.map(({ description }) => description),
+    icons: versantHighlights,
+  },
   {
     title: "Founder & Full Stack Engineer",
     company_name: "Snydex Platforms",
-    date: "Jan 2024 - Current",
+    date: "Jan 2024 - Jun 2026",
     location: "New York, NY",
     companyLogo: snydexplatforms_logo,
     details: [
-      "Built and operated a portfolio of SaaS products across multiple industries (museum operations, retail analytics, and data platforms), taking products from 0 → production with real users.",
+      "Built and operated a portfolio of SaaS products across multiple industries (museum operations, property management, and operations management), taking products from 0 → production with real users.",
       "Architected end-to-end systems across React / Next.js, Go, Python, and PostgreSQL, designing services that handle high-volume ingestion, real-time querying, and tenant-isolated data access.",
       "Built a shared platform layer for rapid product development, including reusable patterns for API design, data modeling, ingestion pipelines, and authentication across multiple applications.",
       "Implemented logging, monitoring, and alerting across services to maintain system reliability, debug production issues, and support 99%+ uptime across platforms.",
@@ -207,7 +247,7 @@ const experiences = [
       {
         name: "FaReact",
         label: "React / Next.js",
-        description: "Shipped full-stack SaaS products from 0 → production using React and Next.js, building multi-tenant dashboards across museum operations, retail analytics, and data platforms with real paying users."
+        description: "Shipped full-stack SaaS products from 0 → production using React and Next.js, building multi-tenant dashboards across museum operations, property management, and operations management with real paying users."
       },
       {
         name: "FaGolang",
@@ -391,93 +431,94 @@ const experiences = [
       }
     ]
   },
-  {
-    title: "Bachelor of Science, Computer Science",
-    company_name: "Rutgers University",
-    location: "New Brunswick, NJ",
-    companyLogo: newbrunswick_logo,
-    date: "2016 - 2020",
-    highlightsLayout: "grid",
-    overviewTitle: "Computer Science at Rutgers",
-    overview: [
-      "At Rutgers University–New Brunswick, I developed a foundation in computer science while exploring algorithms, AI, infrastructure design, 3D computing, and robot path planning. Through integrated projects, I learned to bring algorithms, databases, and systems together into working software.",
-      "I also had the opportunity to put that education to work in Rutgers’ distance learning department, contributing to software that supported remote courses and seminars. Working on tools used by instructors and students gave me a practical perspective on software development beyond the classroom.",
-    ],
-    highlightsTitle: "Coursework, projects & distance learning",
-    details: [
-      "Completed a broad Computer Science curriculum spanning algorithms, databases, software engineering, operating systems, computer architecture, assembly, machine learning, and data analysis.",
-      "Built individual and team projects that turned classroom concepts into working software using Java, Python, SQL, Linux, and version control.",
-      "Minored in Digital Communication, Information and Media (DCIM), exploring how technology, information, and communication shape the way people work and connect.",
-    ],
-    icons: [
-      {
-        name: "FaBrain",
-        label: "Artificial Intelligence",
-        description: "Focused on artificial intelligence, connecting computational problem-solving with machine learning concepts and integrated coursework."
-      },
-      {
-        name: "FaNetworkWired",
-        label: "Infrastructure Patterns",
-        description: "Studied infrastructure patterns and how the parts of a software system fit together, connecting systems coursework with application design."
-      },
-      {
-        name: "FaCube",
-        label: "3D Concepts",
-        description: "Studied 3D concepts and spatial reasoning, exploring how software represents and works with three-dimensional environments."
-      },
-      {
-        name: "FaRobot",
-        label: "Robot Path Planning",
-        description: "Studied robot path planning, connecting algorithms and spatial reasoning to the problem of navigating an environment."
-      },
-      {
-        name: "FaSitemap",
-        label: "Algorithms & Data Structures",
-        description: "Studied runtime analysis, recursion, sorting, searching, trees, graphs, and the tradeoffs behind choosing an efficient approach to a problem."
-      },
-      {
-        name: "FaDatabase",
-        label: "Databases",
-        description: "Designed relational data models and worked with SQL, normalization, indexing, queries, and transactions to build dependable data-backed applications."
-      },
-      {
-        name: "FaMicrochip",
-        label: "Assembly & Computer Architecture",
-        description: "Worked close to the hardware through assembly language, memory management, processor architecture, and the low-level execution of software."
-      },
-      {
-        name: "FaLinux",
-        label: "Operating Systems",
-        description: "Learned core operating system concepts through Linux, including processes, memory, filesystems, permissions, shell tools, and systems programming."
-      },
-      {
-        name: "FaProjectDiagram",
-        label: "Integrated Projects",
-        description: "Connected concepts from software engineering, systems, and data in individual and team projects, translating coursework into working applications."
-      },
-      {
-        name: "FaChalkboardTeacher",
-        label: "Distance Learning Software",
-        description: "Worked on software for Rutgers’ distance learning department, helping support remote courses and seminars for instructors and students."
-      },
-      {
-        name: "FaPython",
-        label: "Python",
-        description: "Applied Python to data analysis, automation, and machine learning projects while learning how to test, debug, and communicate technical results."
-      },
-      {
-        name: "FaJava",
-        label: "Java",
-        description: "Built a foundation in object-oriented programming, application design, testing, and collaborative software development through Java coursework."
-      },
-      {
-        name: "FaComments",
-        label: "DCIM Minor",
-        description: "Minored in Digital Communication, Information and Media, studying how digital platforms, information systems, and communication affect people and organizations."
-      }
-    ]
-  }
 ];
+
+export const education = {
+  title: "Bachelor of Science, Computer Science",
+  company_name: "Rutgers University",
+  location: "New Brunswick, NJ",
+  companyLogo: newbrunswick_logo,
+  date: "2016 - 2020",
+  highlightsLayout: "grid",
+  overviewTitle: "Computer Science at Rutgers",
+  overview: [
+    "At Rutgers University–New Brunswick, I developed a foundation in computer science while exploring algorithms, AI, infrastructure design, 3D computing, and robot path planning. Through integrated projects, I learned to bring algorithms, databases, and systems together into working software.",
+    "I also had the opportunity to put that education to work in Rutgers’ distance learning department, contributing to software that supported remote courses and seminars. Working on tools used by instructors and students gave me a practical perspective on software development beyond the classroom.",
+  ],
+  highlightsTitle: "Coursework, projects & distance learning",
+  details: [
+    "Completed a broad Computer Science curriculum spanning algorithms, databases, software engineering, operating systems, computer architecture, assembly, machine learning, and data analysis.",
+    "Built individual and team projects that turned classroom concepts into working software using Java, Python, SQL, Linux, and version control.",
+    "Minored in Digital Communication, Information and Media (DCIM), exploring how technology, information, and communication shape the way people work and connect.",
+  ],
+  icons: [
+    {
+      name: "FaBrain",
+      label: "Artificial Intelligence",
+      description: "Focused on artificial intelligence, connecting computational problem-solving with machine learning concepts and integrated coursework."
+    },
+    {
+      name: "FaNetworkWired",
+      label: "Infrastructure Patterns",
+      description: "Studied infrastructure patterns and how the parts of a software system fit together, connecting systems coursework with application design."
+    },
+    {
+      name: "FaCube",
+      label: "3D Concepts",
+      description: "Studied 3D concepts and spatial reasoning, exploring how software represents and works with three-dimensional environments."
+    },
+    {
+      name: "FaRobot",
+      label: "Robot Path Planning",
+      description: "Studied robot path planning, connecting algorithms and spatial reasoning to the problem of navigating an environment."
+    },
+    {
+      name: "FaSitemap",
+      label: "Algorithms & Data Structures",
+      description: "Studied runtime analysis, recursion, sorting, searching, trees, graphs, and the tradeoffs behind choosing an efficient approach to a problem."
+    },
+    {
+      name: "FaDatabase",
+      label: "Databases",
+      description: "Designed relational data models and worked with SQL, normalization, indexing, queries, and transactions to build dependable data-backed applications."
+    },
+    {
+      name: "FaMicrochip",
+      label: "Assembly & Computer Architecture",
+      description: "Worked close to the hardware through assembly language, memory management, processor architecture, and the low-level execution of software."
+    },
+    {
+      name: "FaLinux",
+      label: "Operating Systems",
+      description: "Learned core operating system concepts through Linux, including processes, memory, filesystems, permissions, shell tools, and systems programming."
+    },
+    {
+      name: "FaProjectDiagram",
+      label: "Integrated Projects",
+      description: "Connected concepts from software engineering, systems, and data in individual and team projects, translating coursework into working applications."
+    },
+    {
+      name: "FaChalkboardTeacher",
+      label: "Distance Learning Software",
+      description: "Worked on software for Rutgers’ distance learning department, helping support remote courses and seminars for instructors and students."
+    },
+    {
+      name: "FaPython",
+      label: "Python",
+      description: "Applied Python to data analysis, automation, and machine learning projects while learning how to test, debug, and communicate technical results."
+    },
+    {
+      name: "FaJava",
+      label: "Java",
+      description: "Built a foundation in object-oriented programming, application design, testing, and collaborative software development through Java coursework."
+    },
+    {
+      name: "FaComments",
+      label: "DCIM Minor",
+      description: "Minored in Digital Communication, Information and Media, studying how digital platforms, information systems, and communication affect people and organizations."
+    }
+  ]
+};
 
 
 const recentProjects = [

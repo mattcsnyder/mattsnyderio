@@ -50,7 +50,7 @@ const App = () => {
               />
             </section>
             <RecruiterBanner onReadMore={() => setAboutOpen(true)} />
-            <section id="experience" className="relative z-30 mb-8 bg-primary">
+            <section id="experience" className="relative z-30 bg-primary sm:mb-8">
               <DeferredSection minHeight={1050}><Experience /></DeferredSection>
             </section>
             <section id="github" className="relative z-30 bg-primary">

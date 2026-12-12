@@ -7,7 +7,7 @@ import JiggleSpinComponent from "./JiggleSpinComponent";
 import { githubRepos } from "../data";
 import { textVariant, fadeIn, staggerContainer } from "../utils/motion";
 import { logEvent } from "../analytics"; // Import logEvent for logging interactions
-import GithubTerminalBackground from "./GithubTerminalBackground";
+import InformationPipeline from "./PhoneHeader/InformationPipeline";
 
 const languageStyles = {
   All: { accent: "#c084fc" },
@@ -155,10 +155,10 @@ const GithubShowcase = ({ compact = false }) => {
   };
 
   return (
-    <div className="relative isolate min-h-[1100px] overflow-hidden">
-      <GithubTerminalBackground />
+    <div className="relative isolate overflow-hidden sm:min-h-[1100px]">
+      <InformationPipeline />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 pb-20 pt-16 sm:px-8 lg:px-12">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-8 sm:pb-20 sm:pt-16 lg:px-12">
       {/* Motion div for the "GitHub & More" title with blue glow */}
       <motion.div
         ref={ref}
@@ -179,7 +179,7 @@ const GithubShowcase = ({ compact = false }) => {
       </motion.div>
 
       {/* Language selector */}
-      <div className="relative mt-12 overflow-hidden rounded-[24px] border border-white/10 bg-[#090e1d]/90 p-6 shadow-[0_20px_70px_rgba(0,0,0,0.25)] sm:p-8">
+      <div className="relative mt-7 overflow-hidden sm:mt-12 rounded-[24px] border border-white/10 bg-[#090e1d]/90 p-4 shadow-[0_20px_70px_rgba(0,0,0,0.25)] sm:p-8">
         <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
           <div className="w-full min-w-0">
             <ul className="flex flex-wrap justify-center gap-3 sm:justify-start" aria-label="Choose a language">

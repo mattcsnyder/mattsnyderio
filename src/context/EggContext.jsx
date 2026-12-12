@@ -6,7 +6,7 @@ const EggContext = createContext();
 const TOTAL_EGGS = 6;
 
 const progressMessages = {
-  1: { title: "1 of 6 found", subtitle: "Well done. I'll have to admit the reward is miniscule to the effort, but maybe you can find a way to cheat 😉" },
+  1: { title: "That's 1 of 6 found.", subtitle: "Well done. I'll have to admit the reward is miniscule to the effort, but hopefully you're using some tools to make it easier." },
   2: { title: "2 of 6 found", subtitle: "Way to keep your eyes peeled." },
   3: { title: "3 of 6 found", subtitle: "Halfway there." },
   4: { title: "4 of 6 found", subtitle: "You're on a roll." },
@@ -48,7 +48,7 @@ export const EggProvider = ({ children }) => {
         const newCount = eggsFound.length + 1;
         setEggsFound((prevEggs) => [...prevEggs, eggDetails.color]);
         const { title, subtitle } = progressMessages[newCount];
-        showEggToast("Egg found", title, subtitle, eggDetails.color);
+        showEggToast("You've found an egg!", title, subtitle, eggDetails.color);
       } else {
         // Already found this one before
         showEggToast(

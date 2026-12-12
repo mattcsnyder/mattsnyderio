@@ -90,11 +90,11 @@ const ProgressEggHunt = () => {
     <>
       <div className="relative isolate overflow-hidden">
         <FallingEggs />
-      <div className="relative z-10 mx-auto max-w-7xl px-5 pb-10 pt-4 sm:px-8 lg:px-12">
-        <footer className="relative overflow-hidden rounded-[22px] border border-white/10 bg-[#070b16] px-6 py-7 shadow-[0_20px_70px_rgba(0,0,0,0.3)] sm:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pb-7 pt-4 sm:px-8 sm:pb-10 lg:px-12">
+        <footer className="relative overflow-hidden rounded-[22px] border border-white/10 bg-[#070b16] px-4 py-5 sm:py-7 shadow-[0_20px_70px_rgba(0,0,0,0.3)] sm:px-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-300/60 to-transparent" />
 
-          <div className="relative grid gap-8 lg:grid-cols-[1.15fr_0.75fr_1fr] lg:gap-10">
+          <div className="relative grid gap-6 sm:gap-8 lg:grid-cols-[1.15fr_0.75fr_1fr] lg:gap-10">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-amber-300/80">
                 Matt Snyder Portfolio
