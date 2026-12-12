@@ -21,9 +21,11 @@ import {
     FaNetworkWired,
     FaCube,
     FaRobot,
-    FaSitemap
+    FaSitemap,
+    FaShieldAlt,
+    FaKey,
   } from 'react-icons/fa';
-  import { SiJenkins, SiPytorch, SiTerraform } from 'react-icons/si';
+  import { SiJenkins, SiPytorch, SiTerraform, SiDatabricks, SiJira } from 'react-icons/si';
   import { SiMysql } from "react-icons/si";
   import { FaDatabase } from "react-icons/fa";
   import { FaShopify } from "react-icons/fa";
@@ -47,6 +49,8 @@ import JiggleSpinComponent from './JiggleSpinComponent';
     SiJenkins,
     SiPytorch,
     SiTerraform,
+    SiDatabricks,
+    SiJira,
     SiMysql,
     FaDatabase,
     FaShopify,
@@ -66,7 +70,9 @@ import JiggleSpinComponent from './JiggleSpinComponent';
     FaNetworkWired,
     FaCube,
     FaRobot,
-    FaSitemap
+    FaSitemap,
+    FaShieldAlt,
+    FaKey,
   };
 
   // Brand-inspired icon colors; neutral brands use a light variant on this dark UI.
@@ -104,6 +110,10 @@ import JiggleSpinComponent from './JiggleSpinComponent';
     FaCube: '#A78BFA',
     FaRobot: '#FBBF24',
     FaSitemap: '#FB923C',
+    FaShieldAlt: '#7DD3FC',
+    FaKey: '#FCD34D',
+    SiDatabricks: '#FF6C5C',
+    SiJira: '#60A5FA',
   };
 
   // Generic symbols can represent different products, so resolve those by label.

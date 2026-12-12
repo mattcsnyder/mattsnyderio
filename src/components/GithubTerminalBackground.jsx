@@ -51,28 +51,29 @@ const snippets = [
   },
 ];
 
-const verticalBands = [0.5, 10, 21, 33, 45, 57, 68, 78, 87, 92];
-const edgeBands = [0, 79, 3, 82, 1, 76, 5, 84, 2, 74];
+const terminalLanes = ["top", "bottom"];
+const initialSides = { top: "left", bottom: "right" };
 
-const makeTerminal = (id, index = Math.floor(Math.random() * snippets.length), band = null, initial = false) => {
+const makeTerminal = (id, index = Math.floor(Math.random() * snippets.length), initial = false) => {
   const snippet = snippets[index % snippets.length];
 
   return {
     id,
     snippet,
-    left: band === null
-      ? (Math.random() > 0.5 ? Math.random() * 8 : 74 + Math.random() * 11)
-      : edgeBands[band % edgeBands.length],
-    top: band === null ? Math.random() * 92 : verticalBands[band % verticalBands.length],
+    offset: 2 + Math.random() * 6,
+    top: 8 + Math.random() * 15,
     width: 225 + Math.round(Math.random() * 115),
     initialTyped: initial ? Math.round(snippet.code.length * (0.18 + Math.random() * 0.25)) : 0,
-    life: 3,
+    life: 4,
     initial,
   };
 };
 
-const GithubTerminalBackground = () => {
-  const [terminals, setTerminals] = useState([]);
+const GithubTerminalBackground = ({ paused: externallyPaused = false }) => {
+  const [{ terminals }, setTerminalState] = useState({
+    terminals: [],
+    lastSideByLane: initialSides,
+  });
   const [sectionVisible, setSectionVisible] = useState(true);
   const [pageVisible, setPageVisible] = useState(
     () => typeof document === "undefined" || document.visibilityState !== "hidden",
@@ -81,12 +82,17 @@ const GithubTerminalBackground = () => {
   const nextId = useRef(0);
   const codeNodesRef = useRef(new Map());
   const typingProgressRef = useRef(new Map());
-  const paused = !sectionVisible || !pageVisible;
+  const paused = externallyPaused || !sectionVisible || !pageVisible;
 
   useEffect(() => {
-    setTerminals(
-      Array.from({ length: 10 }, (_, index) => makeTerminal(nextId.current += 1, index, index, true)),
-    );
+    setTerminalState({
+      terminals: terminalLanes.map((lane, index) => ({
+        ...makeTerminal(nextId.current += 1, index, true),
+        lane,
+        side: initialSides[lane],
+      })),
+      lastSideByLane: initialSides,
+    });
   }, []);
 
   useEffect(() => {
@@ -128,10 +134,17 @@ const GithubTerminalBackground = () => {
     if (paused) return undefined;
 
     const spawnTimer = window.setInterval(() => {
-      setTerminals((current) => [
-        ...current.slice(-10),
-        makeTerminal(nextId.current += 1),
-      ]);
+      const terminal = makeTerminal(nextId.current += 1);
+      setTerminalState((current) => {
+        const lane = terminalLanes.find((candidate) => !current.terminals.some((item) => item.lane === candidate));
+        if (!lane) return current;
+
+        const side = current.lastSideByLane[lane] === "left" ? "right" : "left";
+        return {
+          terminals: [...current.terminals, { ...terminal, lane, side }],
+          lastSideByLane: { ...current.lastSideByLane, [lane]: side },
+        };
+      });
     }, 750);
 
     return () => window.clearInterval(spawnTimer);
@@ -140,7 +153,10 @@ const GithubTerminalBackground = () => {
   const removeTerminal = (id) => {
     codeNodesRef.current.delete(id);
     typingProgressRef.current.delete(id);
-    setTerminals((current) => current.filter((terminal) => terminal.id !== id));
+    setTerminalState((current) => ({
+      ...current,
+      terminals: current.terminals.filter((terminal) => terminal.id !== id),
+    }));
   };
 
   return (
@@ -155,40 +171,47 @@ const GithubTerminalBackground = () => {
       {terminals.map((terminal) => (
         <div
           key={terminal.id}
-          className={`github-terminal z-10 ${terminal.initial ? "github-terminal--initial" : ""}`}
-          style={{
-            left: `${terminal.left}%`,
-            top: `${terminal.top}%`,
-            width: terminal.width,
-            "--terminal-life": `${terminal.life}s`,
-            "--terminal-accent": terminal.snippet.color,
-          }}
-          onAnimationEnd={() => removeTerminal(terminal.id)}
+          data-terminal-lane={terminal.lane}
+          className={`absolute inset-x-0 z-10 h-1/3 overflow-hidden ${terminal.lane === "top" ? "top-0" : "bottom-0"}`}
         >
-          <div className="github-terminal__bar">
-            <span className="bg-rose-400" />
-            <span className="bg-amber-300" />
-            <span className="bg-emerald-400" />
-            <strong>{terminal.snippet.file}</strong>
-            <em>{terminal.snippet.language}</em>
-          </div>
-          <pre>
-            <code
-              ref={(node) => {
-                if (node) {
-                  codeNodesRef.current.set(terminal.id, node);
-                  if (!typingProgressRef.current.has(terminal.id)) {
-                    typingProgressRef.current.set(terminal.id, terminal.initialTyped);
+          <div
+            className={`github-terminal z-10 max-w-[90%] ${terminal.initial ? "github-terminal--initial" : ""}`}
+            style={{
+              [terminal.side]: `${terminal.offset}%`,
+              top: `${terminal.top}%`,
+              width: terminal.width,
+              "--terminal-life": `${terminal.life}s`,
+              "--terminal-accent": terminal.snippet.color,
+            }}
+            onAnimationEnd={(event) => {
+              if (event.target === event.currentTarget) removeTerminal(terminal.id);
+            }}
+          >
+            <div className="github-terminal__bar">
+              <span className="bg-rose-400" />
+              <span className="bg-amber-300" />
+              <span className="bg-emerald-400" />
+              <strong>{terminal.snippet.file}</strong>
+              <em>{terminal.snippet.language}</em>
+            </div>
+            <pre>
+              <code
+                ref={(node) => {
+                  if (node) {
+                    codeNodesRef.current.set(terminal.id, node);
+                    if (!typingProgressRef.current.has(terminal.id)) {
+                      typingProgressRef.current.set(terminal.id, terminal.initialTyped);
+                    }
+                  } else {
+                    codeNodesRef.current.delete(terminal.id);
                   }
-                } else {
-                  codeNodesRef.current.delete(terminal.id);
-                }
-              }}
-            >
-              {terminal.snippet.code.slice(0, terminal.initialTyped)}
-            </code>
-            <span className="github-terminal__cursor" />
-          </pre>
+                }}
+              >
+                {terminal.snippet.code.slice(0, terminal.initialTyped)}
+              </code>
+              <span className="github-terminal__cursor" />
+            </pre>
+          </div>
         </div>
       ))}
 

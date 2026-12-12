@@ -25,7 +25,7 @@ const ThanksBanner = () => {
 
   return (
   <aside className="relative z-30 border-y border-white/10 bg-[#070b14]" aria-label="Connect with Matt">
-    <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-7 px-5 py-9 sm:px-8 md:flex-row lg:px-12">
+    <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 sm:gap-7 sm:px-8 sm:py-9 md:flex-row lg:px-12">
       <div className="text-center md:text-left">
         <p className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.28em] text-slate-500 md:justify-start">
           <span className="thanks-twinkle" aria-hidden="true">✦</span>

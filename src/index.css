@@ -4,6 +4,20 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  body {
+    cursor: default;
+  }
+
+  :where(a[href], button:enabled, summary, [role="button"]:not([aria-disabled="true"])) {
+    cursor: pointer;
+  }
+
+  :where(textarea, input:not([type]), input:is([type="text"], [type="email"], [type="password"], [type="search"], [type="tel"], [type="url"], [type="number"]), [contenteditable="true"]) {
+    cursor: text;
+  }
+}
+
 body.modal-open .parallax > *,
 body.modal-open .streaky-glow,
 body.modal-open .canvas-loader,
